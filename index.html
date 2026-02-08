@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Church Schedule System</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="controls">
+        <div class="control-box">
+            <i class="fa-solid fa-calendar-days"></i>
+            <input type="month" id="monthPicker">
+        </div>
+
+        <button class="btn primary" onclick="setDates()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Set Dates
+        </button>
+
+        <button class="btn success" onclick="exportPNG()">
+            <i class="fa-solid fa-file-image"></i>
+            Export
+        </button>
+
+        <div class="control-box" id="fifthSundayBox" style="display:none;">
+            <input type="checkbox" id="addFifthSunday" onchange="toggleFifthSunday()">
+            <label for="addFifthSunday">Add 5th Sunday</label>
+        </div>
+    </div>
+
+    <div id="schedule">
+
+        <div class="logo">
+            <img src="./logo.png" alt="Church Logo">
+        </div>
+
+        <h2 id="title">SCHEDULE FOR THE MONTH OF __________</h2>
+
+        <div class="section-title">SUNDAY WORSHIP SERVICE</div>
+        <table>
+            <tr>
+                <th>DATE</th>
+                <th>MODERATOR</th>
+                <th>PREACHER</th>
+            </tr>
+
+            <tr>
+                <td class="date worship-sunday"></td>
+                <td><input placeholder="Insert Moderator"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Preacher</option>
+                        <option>Pastor Boy</option>
+                        <option>Pastora Ning</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="date worship-sunday"></td>
+                <td><input placeholder="Insert Moderator"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Preacher</option>
+                        <option>Pastor Boy</option>
+                        <option>Pastora Ning</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="date worship-sunday"></td>
+                <td><input placeholder="Insert Moderator"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Preacher</option>
+                        <option>Pastor Boy</option>
+                        <option>Pastora Ning</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="date worship-sunday"></td>
+                <td><input placeholder="Insert Moderator"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Preacher</option>
+                        <option>Pastor Boy</option>
+                        <option>Pastora Ning</option>
+                    </select>
+                </td>
+            </tr>
+            <tr id="worship-fifth" style="display:none;">
+                <td class="date worship-sunday"></td>
+                <td><input placeholder="Insert Moderator"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Preacher</option>
+                        <option>Pastor Boy</option>
+                        <option>Pastora Ning</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <div class="section-title">YOUTH FELLOWSHIP</div>
+        <table>
+            <tr>
+                <th>DATE</th>
+                <th>WORD / ENCOURAGEMENT</th>
+            </tr>
+            <tr>
+                <td><input value="" placeholder="TBA"></td>
+                <td><input placeholder="Insert Speaker"></td>
+            </tr>
+            <tr>
+                <td><input value="" placeholder="TBA"></td>
+                <td><input placeholder="Insert Speaker"></td>
+            </tr>
+            <tr>
+                <td><input value="" placeholder="TBA"></td>
+                <td><input placeholder="Insert Speaker"></td>
+            </tr>
+            <tr>
+                <td><input value="" placeholder="TBA"></td>
+                <td><input placeholder="Insert Speaker"></td>
+            </tr>
+        </table>
+
+        <div class="section-title">SOAKING PRAYER</div>
+        <table>
+            <tr>
+                <th>DATE</th>
+                <th>MODERATOR</th>
+                <th>PRAISE AND WORSHIP</th>
+            </tr>
+            <tr>
+                <td class="date soaking second"></td>
+                <td><input placeholder="Insert Moderator"></td>
+                <td><input placeholder="Insert Praise and Worship"></td>
+            </tr>
+            <tr>
+                <td class="date soaking last"></td>
+                <td><input placeholder="Insert Moderator"></td>
+                <td><input placeholder="Insert Praise and Worship"></td>
+            </tr>
+        </table>
+
+        <div class="section-title">SUNDAY SCHOOL</div>
+        <table>
+            <tr>
+                <th>DATE</th>
+                <th>STORY TELLER</th>
+            </tr>
+            <tr>
+                <td class="date school-sunday"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Teacher</option>
+                        <option>ERIN MELODY AGUIRRE</option>
+                        <option>BIANE AGUIRRE</option>
+                        <option>JOY TOMADA</option>
+                        <option>HAZEL FAITH FERNANDEZ</option>
+                        <option>RUBILYN CARREON</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="date school-sunday"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Teacher</option>
+                        <option>ERIN MELODY AGUIRRE</option>
+                        <option>BIANE AGUIRRE</option>
+                        <option>JOY TOMADA</option>
+                        <option>HAZEL FAITH FERNANDEZ</option>
+                        <option>RUBILYN CARREON</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="date school-sunday"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Teacher</option>
+                        <option>ERIN MELODY AGUIRRE</option>
+                        <option>BIANE AGUIRRE</option>
+                        <option>JOY TOMADA</option>
+                        <option>HAZEL FAITH FERNANDEZ</option>
+                        <option>RUBILYN CARREON</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="date school-sunday"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Teacher</option>
+                        <option>ERIN MELODY AGUIRRE</option>
+                        <option>BIANE AGUIRRE</option>
+                        <option>JOY TOMADA</option>
+                        <option>HAZEL FAITH FERNANDEZ</option>
+                        <option>RUBILYN CARREON</option>
+                    </select>
+                </td>
+            </tr>
+            <tr id="school-fifth" style="display:none;">
+                <td class="date school-sunday"></td>
+                <td>
+                    <select>
+                        <option value="" disabled selected>Select Teacher</option>
+                        <option>ERIN MELODY AGUIRRE</option>
+                        <option>BIANE AGUIRRE</option>
+                        <option>JOY TOMADA</option>
+                        <option>HAZEL FAITH FERNANDEZ</option>
+                        <option>RUBILYN CARREON</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <div class="section-title">MEDIA TEAM (MCC PAGE)</div>
+        <table>
+            <tr>
+                <th>YEAR</th>
+                <th>MEDIA</th>
+            </tr>
+            <tr>
+                <td><input value="2026-2027"></td>
+                <td>
+                    <select>
+                        <option>MCC MEDIA TEAM</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            <strong>LIVE. LOVE. SERVE</strong><br>
+            Live like Jesus. Love like Jesus. Serve like Jesus
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        // Auto-capitalize first letter of each word for all text inputs
+        const textInputs = document.querySelectorAll('#schedule input[type="text"], #schedule input:not([type])');
+        textInputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                let words = e.target.value.split(' ');
+                words = words.map(w => w.charAt(0).toUpperCase() + w.slice(1));
+                e.target.value = words.join(' ');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
