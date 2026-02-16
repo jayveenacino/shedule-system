@@ -4,12 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <title>Church Schedule System</title>
-
-    <!-- Font Awesome Icons -->
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Main Styles -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        .custom-input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
 </head>
 
 <body>
@@ -56,55 +60,70 @@
                 <td class="date worship-sunday"></td>
                 <td><input placeholder="Insert Moderator"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Preacher</option>
                         <option>Pastor Boy</option>
                         <option>Pastora Ning</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr>
                 <td class="date worship-sunday"></td>
                 <td><input placeholder="Insert Moderator"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Preacher</option>
                         <option>Pastor Boy</option>
                         <option>Pastora Ning</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr>
                 <td class="date worship-sunday"></td>
                 <td><input placeholder="Insert Moderator"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Preacher</option>
                         <option>Pastor Boy</option>
                         <option>Pastora Ning</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr>
                 <td class="date worship-sunday"></td>
                 <td><input placeholder="Insert Moderator"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Preacher</option>
                         <option>Pastor Boy</option>
                         <option>Pastora Ning</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr id="worship-fifth" style="display:none;">
                 <td class="date worship-sunday"></td>
                 <td><input placeholder="Insert Moderator"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Preacher</option>
                         <option>Pastor Boy</option>
                         <option>Pastora Ning</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
         </table>
@@ -161,66 +180,81 @@
             <tr>
                 <td class="date school-sunday"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Teacher</option>
-                        <option>ERIN MELODY AGUIRRE</option>
-                        <option>BIANE AGUIRRE</option>
-                        <option>JOY TOMADA</option>
-                        <option>HAZEL FAITH FERNANDEZ</option>
-                        <option>RUBILYN CARREON</option>
+                        <option>Erin Melody Aguirre</option>
+                        <option>Biane Aguirre</option>
+                        <option>Joy Tomada</option>
+                        <option>Hazel Faith Fernandez</option>
+                        <option>Rubilyn Carreon</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr>
                 <td class="date school-sunday"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Teacher</option>
-                        <option>ERIN MELODY AGUIRRE</option>
-                        <option>BIANE AGUIRRE</option>
-                        <option>JOY TOMADA</option>
-                        <option>HAZEL FAITH FERNANDEZ</option>
-                        <option>RUBILYN CARREON</option>
+                        <option>Erin Melody Aguirre</option>
+                        <option>Biane Aguirre</option>
+                        <option>Joy Tomada</option>
+                        <option>Hazel Faith Fernandez</option>
+                        <option>Rubilyn Carreon</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr>
                 <td class="date school-sunday"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Teacher</option>
-                        <option>ERIN MELODY AGUIRRE</option>
-                        <option>BIANE AGUIRRE</option>
-                        <option>JOY TOMADA</option>
-                        <option>HAZEL FAITH FERNANDEZ</option>
-                        <option>RUBILYN CARREON</option>
+                        <option>Erin Melody Aguirre</option>
+                        <option>Biane Aguirre</option>
+                        <option>Joy Tomada</option>
+                        <option>Hazel Faith Fernandez</option>
+                        <option>Rubilyn Carreon</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr>
                 <td class="date school-sunday"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Teacher</option>
-                        <option>ERIN MELODY AGUIRRE</option>
-                        <option>BIANE AGUIRRE</option>
-                        <option>JOY TOMADA</option>
-                        <option>HAZEL FAITH FERNANDEZ</option>
-                        <option>RUBILYN CARREON</option>
+                        <option>Erin Melody Aguirre</option>
+                        <option>Biane Aguirre</option>
+                        <option>Joy Tomada</option>
+                        <option>Hazel Faith Fernandez</option>
+                        <option>Rubilyn Carreon</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
             <tr id="school-fifth" style="display:none;">
                 <td class="date school-sunday"></td>
                 <td>
-                    <select>
+                    <select onchange="handleDropdown(this)">
                         <option value="" disabled selected>Select Teacher</option>
-                        <option>ERIN MELODY AGUIRRE</option>
-                        <option>BIANE AGUIRRE</option>
-                        <option>JOY TOMADA</option>
-                        <option>HAZEL FAITH FERNANDEZ</option>
-                        <option>RUBILYN CARREON</option>
+                        <option>Erin Melody Aguirre</option>
+                        <option>Biane Aguirre</option>
+                        <option>Joy Tomada</option>
+                        <option>Hazel Faith Fernandez</option>
+                        <option>Rubilyn Carreon</option>
+                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
                     </select>
+                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
+                        onblur="resetIfEmpty(this)">
                 </td>
             </tr>
         </table>
@@ -252,14 +286,34 @@
     <script src="script.js"></script>
 
     <script>
+        // Logic for "ADD" option
+        function handleDropdown(selectElement) {
+            if (selectElement.value === "ADD") {
+                selectElement.style.display = "none";
+                const input = selectElement.nextElementSibling;
+                input.style.display = "block";
+                input.focus();
+            }
+        }
+
+        // Logic to reset back to dropdown if input is cleared
+        function resetIfEmpty(inputElement) {
+            if (inputElement.value.trim() === "") {
+                inputElement.style.display = "none";
+                const select = inputElement.previousElementSibling;
+                select.style.display = "block";
+                select.selectedIndex = 0;
+            }
+        }
+
         // Auto-capitalize first letter of each word for all text inputs
-        const textInputs = document.querySelectorAll('#schedule input[type="text"], #schedule input:not([type])');
-        textInputs.forEach(input => {
-            input.addEventListener('input', (e) => {
+        // Includes the new custom-input class
+        document.addEventListener('input', (e) => {
+            if (e.target.tagName === 'INPUT' && (e.target.type === 'text' || !e.target.type)) {
                 let words = e.target.value.split(' ');
                 words = words.map(w => w.charAt(0).toUpperCase() + w.slice(1));
                 e.target.value = words.join(' ');
-            });
+            }
         });
     </script>
 
