@@ -3,15 +3,34 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Church Schedule System</title>
+    <title>CHURCH SCHEDULE SYSTEM</title>
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
     <link rel="stylesheet" href="style.css">
     <style>
+        * {
+            text-transform: uppercase;
+        }
+
         .custom-input {
             width: 100%;
             box-sizing: border-box;
+        }
+
+        input::placeholder {
+            text-transform: uppercase;
+        }
+
+        /* Styling for the Reset Button */
+        .btn.danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .btn.danger:hover {
+            background-color: #c0392b;
         }
     </style>
 </head>
@@ -24,106 +43,70 @@
             <input type="month" id="monthPicker">
         </div>
 
-        <button class="btn primary" onclick="setDates()">
+        <button class="btn primary" onclick="validateAndSetDates()">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
-            Set Dates
+            SET DATES
         </button>
 
-        <button class="btn success" onclick="exportPNG()">
+        <button class="btn success" onclick="validateAndExport()">
             <i class="fa-solid fa-file-image"></i>
-            Export
+            EXPORT
+        </button>
+
+        <button class="btn danger" onclick="confirmReset()">
+            <i class="fa-solid fa-trash-can"></i>
+            RESET
         </button>
 
         <div class="control-box" id="fifthSundayBox" style="display:none;">
             <input type="checkbox" id="addFifthSunday" onchange="toggleFifthSunday()">
-            <label for="addFifthSunday">Add 5th Sunday</label>
+            <label for="addFifthSunday">ADD 5TH SUNDAY</label>
         </div>
     </div>
 
     <div id="schedule">
-
         <div class="logo">
-            <img src="./logo.png" alt="Church Logo">
+            <img src="./logo.png" alt="CHURCH LOGO">
         </div>
 
         <h2 id="title">SCHEDULE FOR THE MONTH OF __________</h2>
 
         <div class="section-title">SUNDAY WORSHIP SERVICE</div>
-        <table>
+        <table id="worshipTable">
             <tr>
                 <th>DATE</th>
                 <th>MODERATOR</th>
                 <th>PREACHER</th>
             </tr>
-
-            <tr>
-                <td class="date worship-sunday"></td>
-                <td><input placeholder="Insert Moderator"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Preacher</option>
-                        <option>Pastor Boy</option>
-                        <option>Pastora Ning</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
-            <tr>
-                <td class="date worship-sunday"></td>
-                <td><input placeholder="Insert Moderator"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Preacher</option>
-                        <option>Pastor Boy</option>
-                        <option>Pastora Ning</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
-            <tr>
-                <td class="date worship-sunday"></td>
-                <td><input placeholder="Insert Moderator"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Preacher</option>
-                        <option>Pastor Boy</option>
-                        <option>Pastora Ning</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
-            <tr>
-                <td class="date worship-sunday"></td>
-                <td><input placeholder="Insert Moderator"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Preacher</option>
-                        <option>Pastor Boy</option>
-                        <option>Pastora Ning</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
+            <script>
+                for (let i = 0; i < 4; i++) {
+                    document.write(`
+                    <tr>
+                        <td class="date worship-sunday"></td>
+                        <td><input class="save-input" data-id="mod-${i}" placeholder="INSERT MODERATOR"></td>
+                        <td>
+                            <select class="save-select" data-id="preach-sel-${i}" onchange="handleDropdown(this)">
+                                <option value="" disabled selected>SELECT PREACHER</option>
+                                <option>PASTOR BOY</option>
+                                <option>PASTORA NING</option>
+                                <option value="ADD" style="font-weight: bold;"> + ADD PREACHER</option>
+                            </select>
+                            <input type="text" class="custom-input save-input" data-id="preach-inp-${i}" placeholder="ENTER NAME" style="display:none;" onblur="resetIfEmpty(this)">
+                        </td>
+                    </tr>`);
+                }
+            </script>
             <tr id="worship-fifth" style="display:none;">
                 <td class="date worship-sunday"></td>
-                <td><input placeholder="Insert Moderator"></td>
+                <td><input class="save-input" data-id="mod-4" placeholder="INSERT MODERATOR"></td>
                 <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Preacher</option>
-                        <option>Pastor Boy</option>
-                        <option>Pastora Ning</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Preacher</option>
+                    <select class="save-select" data-id="preach-sel-4" onchange="handleDropdown(this)">
+                        <option value="" disabled selected>SELECT PREACHER</option>
+                        <option>PASTOR BOY</option>
+                        <option>PASTORA NING</option>
+                        <option value="ADD" style="font-weight: bold;"> + ADD PREACHER</option>
                     </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
+                    <input type="text" class="custom-input save-input" data-id="preach-inp-4" placeholder="ENTER NAME" style="display:none;" onblur="resetIfEmpty(this)">
                 </td>
             </tr>
         </table>
@@ -134,22 +117,11 @@
                 <th>DATE</th>
                 <th>WORD / ENCOURAGEMENT</th>
             </tr>
-            <tr>
-                <td><input value="" placeholder="TBA"></td>
-                <td><input placeholder="Insert Speaker"></td>
-            </tr>
-            <tr>
-                <td><input value="" placeholder="TBA"></td>
-                <td><input placeholder="Insert Speaker"></td>
-            </tr>
-            <tr>
-                <td><input value="" placeholder="TBA"></td>
-                <td><input placeholder="Insert Speaker"></td>
-            </tr>
-            <tr>
-                <td><input value="" placeholder="TBA"></td>
-                <td><input placeholder="Insert Speaker"></td>
-            </tr>
+            <script>
+                for (let i = 0; i < 4; i++) {
+                    document.write(`<tr><td><input class="save-input" data-id="youth-d-${i}" placeholder="TBA"></td><td><input class="save-input" data-id="youth-s-${i}" placeholder="INSERT SPEAKER"></td></tr>`);
+                }
+            </script>
         </table>
 
         <div class="section-title">SOAKING PRAYER</div>
@@ -161,13 +133,13 @@
             </tr>
             <tr>
                 <td class="date soaking second"></td>
-                <td><input placeholder="Insert Moderator"></td>
-                <td><input placeholder="Insert Praise and Worship"></td>
+                <td><input class="save-input" data-id="soak-m-1" placeholder="INSERT MODERATOR"></td>
+                <td><input class="save-input" data-id="soak-p-1" placeholder="INSERT PRAISE AND WORSHIP"></td>
             </tr>
             <tr>
                 <td class="date soaking last"></td>
-                <td><input placeholder="Insert Moderator"></td>
-                <td><input placeholder="Insert Praise and Worship"></td>
+                <td><input class="save-input" data-id="soak-m-2" placeholder="INSERT MODERATOR"></td>
+                <td><input class="save-input" data-id="soak-p-2" placeholder="INSERT PRAISE AND WORSHIP"></td>
             </tr>
         </table>
 
@@ -177,84 +149,39 @@
                 <th>DATE</th>
                 <th>STORY TELLER</th>
             </tr>
-            <tr>
-                <td class="date school-sunday"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Teacher</option>
-                        <option>Erin Melody Aguirre</option>
-                        <option>Biane Aguirre</option>
-                        <option>Joy Tomada</option>
-                        <option>Hazel Faith Fernandez</option>
-                        <option>Rubilyn Carreon</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
-            <tr>
-                <td class="date school-sunday"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Teacher</option>
-                        <option>Erin Melody Aguirre</option>
-                        <option>Biane Aguirre</option>
-                        <option>Joy Tomada</option>
-                        <option>Hazel Faith Fernandez</option>
-                        <option>Rubilyn Carreon</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
-            <tr>
-                <td class="date school-sunday"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Teacher</option>
-                        <option>Erin Melody Aguirre</option>
-                        <option>Biane Aguirre</option>
-                        <option>Joy Tomada</option>
-                        <option>Hazel Faith Fernandez</option>
-                        <option>Rubilyn Carreon</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
-            <tr>
-                <td class="date school-sunday"></td>
-                <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Teacher</option>
-                        <option>Erin Melody Aguirre</option>
-                        <option>Biane Aguirre</option>
-                        <option>Joy Tomada</option>
-                        <option>Hazel Faith Fernandez</option>
-                        <option>Rubilyn Carreon</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
-                    </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
-                </td>
-            </tr>
+            <script>
+                for (let i = 0; i < 4; i++) {
+                    document.write(`
+                    <tr>
+                        <td class="date school-sunday"></td>
+                        <td>
+                            <select class="save-select" data-id="story-sel-${i}" onchange="handleDropdown(this)">
+                                <option value="" disabled selected>SELECT TEACHER</option>
+                                <option>ERIN MELODY AGUIRRE</option>
+                                <option>BIANE AGUIRRE</option>
+                                <option>JOY TOMADA</option>
+                                <option>HAZEL FAITH FERNANDEZ</option>
+                                <option>RUBILYN CARREON</option>
+                                <option value="ADD" style="font-weight: bold;"> + ADD TEACHER</option>
+                            </select>
+                            <input type="text" class="custom-input save-input" data-id="story-inp-${i}" placeholder="ENTER NAME" style="display:none;" onblur="resetIfEmpty(this)">
+                        </td>
+                    </tr>`);
+                }
+            </script>
             <tr id="school-fifth" style="display:none;">
                 <td class="date school-sunday"></td>
                 <td>
-                    <select onchange="handleDropdown(this)">
-                        <option value="" disabled selected>Select Teacher</option>
-                        <option>Erin Melody Aguirre</option>
-                        <option>Biane Aguirre</option>
-                        <option>Joy Tomada</option>
-                        <option>Hazel Faith Fernandez</option>
-                        <option>Rubilyn Carreon</option>
-                        <option value="ADD" style="font-weight: bold;"> + Add Teacher</option>
+                    <select class="save-select" data-id="story-sel-4" onchange="handleDropdown(this)">
+                        <option value="" disabled selected>SELECT TEACHER</option>
+                        <option>ERIN MELODY AGUIRRE</option>
+                        <option>BIANE AGUIRRE</option>
+                        <option>JOY TOMADA</option>
+                        <option>HAZEL FAITH FERNANDEZ</option>
+                        <option>RUBILYN CARREON</option>
+                        <option value="ADD" style="font-weight: bold;"> + ADD TEACHER</option>
                     </select>
-                    <input type="text" class="custom-input" placeholder="Enter Name" style="display:none;"
-                        onblur="resetIfEmpty(this)">
+                    <input type="text" class="custom-input save-input" data-id="story-inp-4" placeholder="ENTER NAME" style="display:none;" onblur="resetIfEmpty(this)">
                 </td>
             </tr>
         </table>
@@ -266,27 +193,206 @@
                 <th>MEDIA</th>
             </tr>
             <tr>
-                <td><input value="2026-2027"></td>
-                <td>
-                    <select>
+                <td><input class="save-input" data-id="media-year" value="2026-2027"></td>
+                <td><select>
                         <option>MCC MEDIA TEAM</option>
-                    </select>
-                </td>
+                    </select></td>
             </tr>
         </table>
 
         <div class="footer">
             <strong>LIVE. LOVE. SERVE</strong><br>
-            Live like Jesus. Love like Jesus. Serve like Jesus
+            LIVE LIKE JESUS. LOVE LIKE JESUS. SERVE LIKE JESUS
         </div>
-
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-    <script src="script.js"></script>
-
     <script>
-        // Logic for "ADD" option
+        let worshipDates = [];
+
+        function saveToLocal() {
+            const data = {};
+            document.querySelectorAll('.save-input').forEach(el => data[el.getAttribute('data-id')] = el.value);
+            document.querySelectorAll('.save-select').forEach(el => data[el.getAttribute('data-id')] = el.value);
+            data['monthVal'] = document.getElementById('monthPicker').value;
+            data['isFifthChecked'] = document.getElementById('addFifthSunday').checked;
+            localStorage.setItem('churchScheduleBackup', JSON.stringify(data));
+        }
+
+        window.onload = () => {
+            const saved = JSON.parse(localStorage.getItem('churchScheduleBackup'));
+            if (saved) {
+                document.getElementById('monthPicker').value = saved['monthVal'] || "";
+                if (saved['monthVal']) setDates();
+
+                document.querySelectorAll('.save-input').forEach(el => {
+                    const val = saved[el.getAttribute('data-id')];
+                    if (val) {
+                        el.value = val;
+                        if (el.classList.contains('custom-input') && val !== "") {
+                            el.style.display = "block";
+                            el.previousElementSibling.style.display = "none";
+                        }
+                    }
+                });
+                document.querySelectorAll('.save-select').forEach(el => {
+                    if (saved[el.getAttribute('data-id')]) el.value = saved[el.getAttribute('data-id')];
+                });
+
+                if (saved['isFifthChecked']) {
+                    document.getElementById('addFifthSunday').checked = true;
+                    toggleFifthSunday();
+                }
+            }
+        };
+
+        document.addEventListener('input', (e) => {
+            if (e.target.tagName === 'INPUT' && (e.target.type === 'text' || !e.target.type)) {
+                e.target.value = e.target.value.toUpperCase();
+            }
+            saveToLocal();
+        });
+
+        // --- RESET LOGIC ---
+        function confirmReset() {
+            Swal.fire({
+                title: 'ARE YOU SURE?',
+                text: "THIS WILL CLEAR ALL INPUTS AND SAVED DATA!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e74c3c',
+                cancelButtonColor: '#95a5a6',
+                confirmButtonText: 'YES, RESET IT!',
+                cancelButtonText: 'CANCEL'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('churchScheduleBackup');
+                    location.reload(); // Refreshes the page to original state
+                }
+            });
+        }
+
+        function setDates() {
+            const monthValue = document.getElementById("monthPicker").value;
+            if (!monthValue) return;
+
+            const [year, month] = monthValue.split("-");
+            const date = new Date(year, month - 1, 1);
+            worshipDates = [];
+
+            while (date.getMonth() === month - 1) {
+                if (date.getDay() === 0) {
+                    worshipDates.push(new Date(date).toLocaleDateString("en-US", {
+                        month: "long",
+                        day: "numeric"
+                    }).toUpperCase());
+                }
+                date.setDate(date.getDate() + 1);
+            }
+
+            document.getElementById("title").innerText = "SCHEDULE FOR THE MONTH OF " +
+                new Date(year, month - 1).toLocaleString("en-US", {
+                    month: "long"
+                }).toUpperCase();
+
+            document.querySelectorAll(".worship-sunday").forEach((cell, i) => cell.innerText = worshipDates[i] || "");
+            document.querySelectorAll(".school-sunday").forEach((cell, i) => cell.innerText = worshipDates[i] || "");
+
+            document.querySelector(".date.second").innerText = worshipDates[1] ? `${worshipDates[1]} (2ND WEEK)` : "";
+            document.querySelector(".date.last").innerText = worshipDates[worshipDates.length - 1] ? `${worshipDates[worshipDates.length - 1]} (LAST WEEK)` : "";
+
+            const is5th = worshipDates.length === 5;
+            document.getElementById("fifthSundayBox").style.display = is5th ? "flex" : "none";
+            if (!is5th) {
+                document.getElementById("addFifthSunday").checked = false;
+                toggleFifthSunday();
+            }
+            saveToLocal();
+        }
+
+        function toggleFifthSunday() {
+            const checked = document.getElementById("addFifthSunday").checked;
+            const display = (checked && worshipDates[4]) ? "table-row" : "none";
+            document.getElementById("school-fifth").style.display = display;
+            document.getElementById("worship-fifth").style.display = display;
+            saveToLocal();
+        }
+
+        function validateAndSetDates() {
+            const monthValue = document.getElementById('monthPicker').value;
+            if (!monthValue) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'OOPS...',
+                    text: 'PLEASE PICK A MONTH FIRST!'
+                });
+            } else {
+                setDates();
+                Swal.fire({
+                    icon: 'success',
+                    title: 'DATES SET!',
+                    timer: 1000,
+                    showConfirmButton: false
+                });
+            }
+        }
+
+        function validateAndExport() {
+            const isVisible = (el) => el.offsetParent !== null;
+            let missing = false;
+
+            const targets = document.querySelectorAll('input[placeholder="INSERT MODERATOR"], .worship-sunday ~ td select, .school-sunday ~ td select');
+
+            targets.forEach(el => {
+                if (isVisible(el)) {
+                    if (el.tagName === "SELECT" && el.value === "") {
+                        const custom = el.nextElementSibling;
+                        if (!isVisible(custom) || custom.value.trim() === "") missing = true;
+                    } else if (el.tagName === "INPUT" && el.value.trim() === "") {
+                        missing = true;
+                    }
+                }
+            });
+
+            if (!document.getElementById('monthPicker').value) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'NO DATE SET',
+                    text: 'PICK A MONTH AND CLICK SET DATES FIRST.'
+                });
+            } else if (missing) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'REQUIRED FIELDS',
+                    text: 'MODERATOR, PREACHER, AND STORY TELLER CANNOT BE EMPTY.'
+                });
+            } else {
+                exportPNG();
+            }
+        }
+
+        function exportPNG() {
+            Swal.fire({
+                title: 'GENERATING HD IMAGE...',
+                text: 'PLEASE WAIT, RENDERING HIGH QUALITY...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            html2canvas(document.getElementById("schedule"), {
+                scale: 3,
+                useCORS: true,
+                backgroundColor: "#ffffff"
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = `CHURCH-SCHEDULE-${document.getElementById('monthPicker').value}.png`;
+                link.href = canvas.toDataURL("image/png", 1.0);
+                link.click();
+                Swal.close();
+            });
+        }
+
         function handleDropdown(selectElement) {
             if (selectElement.value === "ADD") {
                 selectElement.style.display = "none";
@@ -294,9 +400,9 @@
                 input.style.display = "block";
                 input.focus();
             }
+            saveToLocal();
         }
 
-        // Logic to reset back to dropdown if input is cleared
         function resetIfEmpty(inputElement) {
             if (inputElement.value.trim() === "") {
                 inputElement.style.display = "none";
@@ -304,19 +410,9 @@
                 select.style.display = "block";
                 select.selectedIndex = 0;
             }
+            saveToLocal();
         }
-
-        // Auto-capitalize first letter of each word for all text inputs
-        // Includes the new custom-input class
-        document.addEventListener('input', (e) => {
-            if (e.target.tagName === 'INPUT' && (e.target.type === 'text' || !e.target.type)) {
-                let words = e.target.value.split(' ');
-                words = words.map(w => w.charAt(0).toUpperCase() + w.slice(1));
-                e.target.value = words.join(' ');
-            }
-        });
     </script>
-
 </body>
 
 </html>
